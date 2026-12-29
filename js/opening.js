@@ -163,7 +163,16 @@
 
     let endAt = Infinity; // 最後のボタンを出した時刻
     let i = -1, t = 0, last = 0, scene = null, lines = [], beat = -1, nextOut = 0, over = false;
-    const fit = () => { W = Math.ceil(root.innerWidth / 3); H = Math.ceil(root.innerHeight / 3); cv.width = W; cv.height = H; c = cv.getContext('2d'); };
+    // 最後のボタンが画面の下やツールバーに隠れるときは、文字ごと上へずらす
+    const lift = () => {
+      const b = box.querySelector('.op-go');
+      if (!b) return;
+      words.style.transform = '';
+      const v = root.visualViewport, h = Math.min(box.clientHeight, v ? v.height : 1e6);
+      const limit = h - (h > 600 && root.matchMedia('(pointer: coarse)').matches ? 90 : 8), low = b.getBoundingClientRect().bottom;
+      if (low > limit) words.style.transform = `translateY(${Math.round(limit - low)}px)`;
+    };
+    const fit = () => { lift(); W = Math.ceil(root.innerWidth / 3); H = Math.ceil(root.innerHeight / 3); cv.width = W; cv.height = H; c = cv.getContext('2d'); };
     fit();
     root.addEventListener('resize', fit);
 
@@ -258,6 +267,7 @@
         b.type = 'button';
         b.onclick = (e) => { e.stopPropagation(); finish(); };
         words.querySelector('.op-page:not(.past)').append(b);
+        lift();
         endAt = performance.now();
         hint.hidden = true;
         skip.hidden = true;

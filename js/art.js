@@ -80,6 +80,21 @@
     salon: () => p(BODY, '#34323e') + collar('#4a4856') + line('M100 164 V236', 2, '#1c1a24') + P('M54 206 H146 L150 236 H50 Z', '#8a5a34', 1.8) + line('M66 206 v20 M78 206 v20', 3, '#d9dce3'),
     apparel: (k, m) => p(BODY, m ? '#4a6f8a' : '#f4b84e') + round('#ffffff') + line('M70 155 C60 180 66 210 72 236 M130 155 C140 180 134 210 128 236', 11, INK) + line('M70 155 C60 180 66 210 72 236 M130 155 C140 180 134 210 128 236', 7.6, '#fff6d6') + line('M70 155 C60 180 66 210 72 236 M130 155 C140 180 134 210 128 236', 7.6, '#3a2a36', 'stroke-dasharray="1.2 6" stroke-linecap="butt" style="stroke-linecap:butt"'),
     farm: () => p(BODY, '#ffffff') + inside(BODY, [26, 62, 98, 134, 170].map((x) => rect(x, 146, 9, 92, '#e2574c', 'opacity=".75"')).join('') + [176, 204, 230].map((y) => rect(0, y, 200, 9, '#e2574c', 'opacity=".75"')).join('')) + collar('#fbeee6') + P('M77 146 Q100 167 123 146 L130 157 Q100 188 70 157 Z', '#fffbe8', 1.8),
+    // 柔道着。帯は体の丸みに沿わせ、腕より内側だけに巻く(腕の上を横切らせない)
+    judo: (k) => {
+      const DRAPE = '#cbc3ae', BELT = '#25242c', SHINE = '#5b5a68';
+      const lapel = (d, edgeLine) => P(d, '#ffffff', 2.2) + line(edgeLine, 1.3, DRAPE);
+      const tail = (d, a) => P(d, BELT, 2) + line(a, 1.6, SHINE);
+      return p(BODY, '#f8f5ec') + open(k)
+        + line('M30 176 Q42 186 50 200 M170 176 Q158 186 150 200', 1.8, DRAPE) + line('M60 184 Q66 194 76 200 M58 174 Q68 186 84 196 M140 184 Q134 194 124 200', 1.6, DRAPE)
+        + lapel('M125 147 L141 157 Q134 182 94 206 L80 197 Q116 178 125 147 Z', 'M133 154 Q124 181 88 202')
+        + lapel('M75 147 L59 157 Q66 182 106 206 L120 197 Q84 178 75 147 Z', 'M67 154 Q76 181 112 202')
+        + p('M50 208 Q100 222 150 208 V240 H50 Z', '#f8f5ec') + line('M106 214 L118 240', 2.2, INK) + line('M66 219 L62 238 M80 221 L78 238 M134 219 L138 238', 1.6, DRAPE)
+        + inside('M53 180 Q46 212 50 240 H150 Q154 212 147 180 Z', P('M44 195 Q100 212 156 195 V208 Q100 225 44 208 Z', BELT, 2.2) + line('M46 199 Q100 216 154 199', 1.5, SHINE) + line('M46 204.5 Q100 221.5 154 204.5', 1.1, '#3b3a45'))
+        + line('M54 184 Q45.5 212 50 240 M146 184 Q154.5 212 150 240', 2.4, INK)
+        + tail('M95 212 L77 236 L88 243 L104 217 Z', 'M95 217 L82 237') + tail('M105 212 L123 236 L112 243 L96 217 Z', 'M105 217 L118 237')
+        + P('M89 203 Q100 199 111 203 L113 216 Q100 221 87 216 Z', BELT, 2.2) + line('M92 206 Q101 208 108 214', 1.6, SHINE) + line('M95 204 L91 215', 1.2, '#3b3a45');
+    },
     jersey: () => p(BODY, '#c04a44') + line('M34 176 L22 236 M46 170 L36 236 M166 176 L178 236 M154 170 L164 236', 4, '#ffffff') + P('M77 147 Q100 167 123 147 L130 161 Q100 192 70 161 Z', '#9c3833', 1.8) + line('M100 176 V236', 2.4, '#ffffff'),
     trader: () => p(BODY, '#6d7288') + line('M34 176 L22 236 M166 176 L178 236', 4, '#ffd35c') + P('M77 147 Q100 167 123 147 L130 161 Q100 192 70 161 Z', '#565b70', 1.8) + line('M100 176 V236', 2.4, '#ffd35c'),
     comic: () => p(BODY, '#ffcf3f') + P(V, '#ffffff', 1.6) + P('M75 151 L62 161 L72 192 L99 228 L99 200 Z', '#ffdf7a', 1.6) + P('M125 151 L138 161 L128 192 L101 228 L101 200 Z', '#ffdf7a', 1.6) + [[36, 196], [30, 222], [58, 214], [164, 196], [170, 222], [142, 214]].map(([x, y]) => circ(x, y, 5, '#e2574c')).join('') + P('M100 168 L80 158 V178 Z M100 168 L120 158 V178 Z', '#e2574c', 1.8) + O(100, 168, 4.5, '#ff8a7a', 1.6),
@@ -183,7 +198,7 @@
     nursery: ['nursery', 'bear'], teacher: ['grey', 'board'], it: ['hoodie', 'laptop', 'headset'], build: ['build', 'shovel', 'helmet'], truck: ['truck', 'wheel', 'cap:#3f7883'], factory: ['factory', 'wrench', 'cap:#7f8ea2'],
     care: ['care', 'record'], part: ['part', 'basket', 'scarf'], house: ['house', 'pan'], dubai: ['dubai', 'money', '', 'shades'], talent: ['talent', 'micstar', 'stars'], gang: ['gang', 'moneybag', 'fedora', 'shades'],
     none: ['jersey', 'pad'], freeter: ['conbini', 'bento'], cook: ['cook', 'ramen', 'cook'], host: ['host', 'rose', '', 'blond'], snack: ['snack', 'whisky', '', 'updo'], hair: ['salon', 'scissors'], apparel: ['apparel', 'hanger'],
-    lawyer: ['law', 'scales'], tube: ['tube', 'play', 'headset'], farm: ['farm', 'daikon', 'straw'], diet: ['diet', 'mic'], trader: ['trader', 'crash'], under: ['under', 'attache', 'earpiece', 'shades'], comic: ['comic', 'harisen'],
+    lawyer: ['law', 'scales'], tube: ['tube', 'play', 'headset'], farm: ['farm', 'daikon', 'straw'], diet: ['diet', 'mic'], trader: ['trader', 'crash'], under: ['under', 'attache', 'earpiece', 'shades'], comic: ['comic', 'harisen'], judo: ['judo', '', '', 'black'], carepart: ['care', 'record'],
     pension: ['knit', 'tea'], silver: ['factory', 'shears', 'cap:#5f9a62'], shop: ['shop', 'sign'], exteacher: ['brown', 'board'], land: ['knit', 'keys'], staff: ['staff', 'ehon'],
   };
   // 男性のときだけ変える組み合わせ(服の色は WEAR の第2引数で変わる)
@@ -297,7 +312,7 @@
   // 首。下へ広がる形にして、襟(78〜122)のすぐ内側に収める。襟ぐりを変えたら、ここも合わせる
   const NECKS = [['M86 116 V134 C86 142 82 148 72 154 Q100 176 128 154 C118 148 114 142 114 134 V116 Z', 'M87.4 124 Q100 142 112.6 124 V137 Q100 151 87.4 137 Z'], ['M81 114 V138 C81 144 79 149 72 154 Q100 176 128 154 C121 149 119 144 119 138 V114 Z', 'M82.4 122 Q100 142 117.6 122 V138 Q100 152 82.4 138 Z']];
   const neckArt = (male, skin, shade) => P(NECKS[+male][0], skin, 2.4) + p(NECKS[+male][1], shade);
-  const BARE = ['gang', 'host', 'talent', 'nurse', 'snack']; // 胸元が開いた服。首と胸の間に線を入れない
+  const BARE = ['judo', 'gang', 'host', 'talent', 'nurse', 'snack']; // 胸元が開いた服。首と胸の間に線を入れない
   // 漫画の怒りマーク
   const ANGER = [0, 90, 180, 270].map((a) => `<g transform="rotate(${a})">${line('M-4.6 -14 Q-4.6 -4.6 -14 -4.6', 8.4, INK)}</g>`).join('') + [0, 90, 180, 270].map((a) => `<g transform="rotate(${a})">${line('M-4.6 -14 Q-4.6 -4.6 -14 -4.6', 4.6, '#ff3b30')}</g>`).join('');
   // 1人ぶん(幅200 × 高さ232)。持ち物は、絵の左側の手に持つ
@@ -308,6 +323,7 @@
     let c = o.hairColor || (o.old ? GREY : HAIR)[o.look.tone || 0];
     let F = o.old ? (fem ? ['perm', 'f0', 'f2'] : ['m3', 'thin', 'm0'])[style % 3] : (fem ? ['f0', 'f1', 'f2', 'f3'] : ['m0', 'm1', 'm2', 'm4'])[style];
     if (extra === 'blond') { c = '#f0c45a'; F = 'm1'; }
+    if (extra === 'black') c = '#26232c';
     if (extra === 'updo') { c = '#8a4a3a'; F = 'f2'; }
     const f = Object.assign({ skin, hairColor: c, shades: extra === 'shades' && !o.tag }, o);
     const body = (WEAR[wear] || WEAR.casual)(skin, male) + inside(BODY, p('M0 140 H58 Q34 186 44 240 H0 Z', '#2a1838', 'opacity=".16"') + p('M70 146 Q100 184 130 146 L134 158 Q100 196 66 158 Z', '#2a1838', 'opacity=".16"') + line('M52 190 Q46 212 50 236 M150 190 Q156 212 150 236', 2, INK, 'opacity=".35"')) + p(BODY, 'none', edge(2.8)) + (BARE.includes(wear) ? p('M85 146 H115 L113 163 Q100 172 87 163 Z', skin) : '');
@@ -316,7 +332,7 @@
     const head = ear(57) + ear(143) + p(skull, skin) + inside(skull, (STYLE[F].d ? p(STYLE[F].d, sk2, 'transform="translate(0 6)"') : '') + p('M50 60 C58 104 78 126 106 134 L50 140 Z', sk2, 'opacity=".55"')) + p(skull, 'none', edge(2.6));
     const [hatName, hatColor] = (hat || '').split(':');
     const wearHat = HAT[hatName] && !o.bare ? HAT[hatName](hatColor) : '';
-    const sleeve = (male && { nurse: '#6fb3c4', nursery: '#dbe8f5', house: '#5b7fa6', knit: '#6f8a70', talent: '#2f5fc0', apparel: '#4a6f8a' }[wear]) || { snack: skin, doctor: '#ffffff', pharm: '#ffffff', cook: '#ffffff', nurse: '#ffd9e2', nursery: '#fff0c9', care: '#bfe6df', staff: '#ffffff', part: '#fff3dc', shop: '#dfe8d4', house: '#f2b8c0', conbini: '#ffffff', farm: '#fbeee6', dubai: '#fbf6ea', tube: '#f2efe6', truck: '#4f8f9c', apparel: '#f4b84e', comic: '#ffcf3f', talent: '#e0457c', hoodie: '#5f76b0', jersey: '#c04a44', trader: '#6d7288', build: '#7f9cbd', factory: '#9aa7b8', knit: '#c3a0b8', gang: '#2f3038', host: '#5c3a9c', salon: '#34323e', navy: '#3c4d78', grey: '#6f7b8e', black: '#383a48', brown: '#8a6a52', law: '#2f3b5c', rich: '#6a3f8c', under: '#24252e', diet: '#3a4562' }[wear];
+    const sleeve = (male && { nurse: '#6fb3c4', nursery: '#dbe8f5', house: '#5b7fa6', knit: '#6f8a70', talent: '#2f5fc0', apparel: '#4a6f8a' }[wear]) || { snack: skin, judo: '#f7f4ea', doctor: '#ffffff', pharm: '#ffffff', cook: '#ffffff', nurse: '#ffd9e2', nursery: '#fff0c9', care: '#bfe6df', staff: '#ffffff', part: '#fff3dc', shop: '#dfe8d4', house: '#f2b8c0', conbini: '#ffffff', farm: '#fbeee6', dubai: '#fbf6ea', tube: '#f2efe6', truck: '#4f8f9c', apparel: '#f4b84e', comic: '#ffcf3f', talent: '#e0457c', hoodie: '#5f76b0', jersey: '#c04a44', trader: '#6d7288', build: '#7f9cbd', factory: '#9aa7b8', knit: '#c3a0b8', gang: '#2f3038', host: '#5c3a9c', salon: '#34323e', navy: '#3c4d78', grey: '#6f7b8e', black: '#383a48', brown: '#8a6a52', law: '#2f3b5c', rich: '#6a3f8c', under: '#24252e', diet: '#3a4562' }[wear];
     const hold = prop && !o.bare && !(o.tag === 'violence' && SHARP.includes(prop));
     // 腕と手。ひじから先を持ち上げ、袖口から手首が出る
     const cloth = SHORT.includes(wear) ? skin : sleeve || '#888888';

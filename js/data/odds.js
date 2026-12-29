@@ -1,4 +1,4 @@
-// 「ガチャの確率」の画面に出す数字(%)。405万回引いた実測で、単純な式では出せないものだけを置く。
+// 「ガチャの確率」の画面に出す数字(%)。402万回引いた実測で、単純な式では出せないものだけを置く。
 // 排出率や配点を変えたら、test.html の検査で食い違いがわかるので、数字を直す
 (function (root) {
   const G = (root.Game = root.Game || {});
@@ -10,9 +10,9 @@
     by: '厚生労働省「国民生活基礎調査」(2025年)',
   };
   G.data.odds = {
-    parents: { SSR: 0.6, SR: 4.5, HR: 9.0, R: 22.4, N: 31.3, D: 20.3, X: 11.9 }, // 親の総合ランク
+    parents: { SSR: 0.6, SR: 4.5, HR: 8.9, R: 22.2, N: 32.0, D: 20.0, X: 11.8 }, // 親の総合ランク
     genes: { SSR: 1.7, SR: 4.4, HR: 9.5, R: 23.5, N: 33.1, D: 17.1, X: 10.7 }, // 遺伝子の総合ランク
     // 父母1人あたりの職業(祖父母・施設をのぞく)
-    jobs: { part: 13.08, house: 10.26, office: 10.1, freeter: 5.23, none: 5.13, gov: 4.82, factory: 4.47, chief: 4.26, care: 4.08, nurse: 3.86, it: 3.65, nursery: 3.3, truck: 3.28, apparel: 2.63, hair: 2.47, teacher: 2.43, trader: 2.34, cook: 2.11, build: 1.82, pharm: 1.76, doctor: 1.66, farm: 1.46, comic: 0.92, board: 0.83, lawyer: 0.61, snack: 0.59, tube: 0.55, ceo: 0.55, under: 0.39, diet: 0.38, talent: 0.31, clinic: 0.28, host: 0.19, gang: 0.15, dubai: 0.06 },
+    jobs: { part: 12.95, house: 10.15, office: 9.97, freeter: 5.17, none: 5.07, gov: 4.76, factory: 4.41, chief: 4.21, care: 4.01, nurse: 3.82, it: 3.62, nursery: 3.27, truck: 3.24, apparel: 2.59, hair: 2.43, teacher: 2.39, trader: 2.32, cook: 2.07, build: 1.8, pharm: 1.75, doctor: 1.64, farm: 1.44, comic: 0.9, board: 0.82, judo: 0.61, carepart: 0.61, lawyer: 0.59, snack: 0.58, tube: 0.55, ceo: 0.54, under: 0.38, diet: 0.37, talent: 0.31, clinic: 0.28, host: 0.18, gang: 0.15, dubai: 0.06 },
   };
 })(window);

@@ -148,7 +148,7 @@
       h('div', { class: 'window' }, h('h3', {}, '1つの項目'), para('性格・夫婦仲・遺伝子の8項目は、どれも同じ確率です。', 'dim'), table(['ランク', '確率'], C.ranks.map((r) => [badge(r.id), p(r.p, 0)]))),
       h('div', { class: 'window' }, h('h3', {}, '家族'), table(['親', '確率'], D.forms.map((f) => [`${f.label}（${f.t}）`, p(f.p, 0)]))),
       h('div', { class: 'window' }, h('h3', {}, 'そのほか'), table(['できごと', '確率'], [
-        ['働くひとり親が、尊敬できる人', p(C.noble.single, 0)], ['家事に専念する親が、尊敬できる人', p(C.noble.house, 0)], ['そのほかの親が、尊敬できる人', p(C.noble.other, 0)], ['生まれつきの特性・障害がある', p(C.trait, 0)]])),
+        ['働くひとり親が、尊敬できる人', p(C.noble.single, 0)], ['家事に専念する親が、尊敬できる人', p(C.noble.house, 0)], ['そのほかの親が、尊敬できる人', p(C.noble.other, 0)], ...D.rares.map((x) => [`レアキャラ「${x.name}」`, p(x.p, 0)]), ['生まれつきの特性・障害がある', p(C.trait, 0)]])),
       h('details', { class: 'window', open: WIDE.matches }, h('summary', {}, '親の職業'), table(['職業', '確率'], jobs.map((j) => [j.name, p(D.odds.jobs[j.id], D.odds.jobs[j.id] < 1 ? 2 : 1)]))),
       h('div', { class: 'stack' }, btn('もどる', back, 'primary')));
   }
@@ -245,8 +245,8 @@
     let i = 1;
     const people = s.parents.people.map((p) => {
       const job = E.personJob(s, p), noble = p.noble !== undefined;
-      return card(i++, p.rank, drawing(Art.portrait(s, p), 'face'), D.roles[p.role].label, [
-        job && h('p', { class: 'job jobrow' }, h('span', {}, `${job.name}　${p.man ? '年収' + E.yen(p.man) : '収入なし'}`), badge(job.rank)),
+      return card(i++, p.rank, drawing(Art.portrait(s, p), 'face'), E.personality(p).mark ? [D.roles[p.role].label, h('span', { class: 'rare' }, 'レアキャラ')] : D.roles[p.role].label, [
+        job && h('p', { class: 'job jobrow' }, h('span', {}, `${job.name}　`, h('span', { class: 'nb' }, p.man ? '年収' + E.yen(p.man) : '収入なし')), badge(job.rank)),
         job && h('p', { class: 'dim' }, job.t),
         h('p', { class: 'jobrow' }, h('b', { class: noble ? 'noble' : '' }, noble ? '性格　尊敬できる人' : '性格'), badge(p.rank)),
         h('p', {}, E.personality(p).t)], h('span'));

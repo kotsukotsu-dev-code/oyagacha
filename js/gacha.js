@@ -125,7 +125,8 @@
 
     // 続けて引いたぶんを並べて、順に開ける。そのあと、いちばん良かった1つの演出を見せる
     function openMany() {
-      const wrap = make('div', 'cap-stage many cap-' + rank);
+      // 外枠にランクの指定を付けると、中の10個の色まで変わってしまう。全部が最下層のときだけ、背景を暗くするために付ける
+      const wrap = make('div', 'cap-stage many' + (rank === 'X' ? ' cap-X' : ''));
       const row = make('div', 'caps');
       const cells = ranks.map((r) => { const e = make('span', 'cc cap-' + r), k = make('span', 'cap'); k.append(make('i', 'cap-glow'), make('i', 'cap-top'), make('i', 'cap-bottom')); e.append(k, make('b', 'rank rank-' + r, { D: 'DGR' }[r] || LABEL[r])); return e; });
       row.append(...cells);

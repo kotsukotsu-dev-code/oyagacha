@@ -130,7 +130,7 @@ body.trial::after { content: 'UR確認用　必ずURが出ます。記録は残�
 .gm-knob:disabled { cursor: default; }
 .cap-stage { --c: var(--N); position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 30px; cursor: pointer; }
 .cap-UR { --c: #fff; } .cap-UR .cap-bottom { background: var(--pearl); } .cap-UR .cap-top { background: #fff; } .cap-UR .cap-glow { background: radial-gradient(circle, #fff 0, #e4d2ff 30%, transparent 68%); }
-.cap-SSR { --c: #ffb04a; } .cap-SR { --c: var(--SR); } .cap-HR { --c: var(--HR); } .cap-R { --c: var(--R); } .cap-D { --c: var(--D); } .cap-X { --c: var(--X); }
+.cap-SSR { --c: #ffb04a; } .cap-SR { --c: var(--SR); } .cap-HR { --c: var(--HR); } .cap-R { --c: var(--R); } .cap-N { --c: var(--N); } .cap-D { --c: var(--D); } .cap-X { --c: var(--X); }
 .cap { position: relative; width: 156px; height: 156px; border: 0; background: none; cursor: pointer; }
 .cap:focus-visible { outline: 3px solid var(--lamp); outline-offset: 12px; }
 .cap i { position: absolute; display: block; }
@@ -193,6 +193,8 @@ body.trial::after { content: 'UR確認用　必ずURが出ます。記録は残�
 .form span { color: var(--dim); } .form b { font-size: 26px; font-weight: 400; color: var(--lamp); }
 .job { font-weight: 700; color: var(--ink) !important; }
 .card .job { font-size: 15px; }
+.nb { display: inline-block; }
+.rare { margin-left: 8px; padding: 1px 7px; font: 400 12px/1.6 DotGothic16, sans-serif; color: #2b1f00; background: var(--lamp); }
 .card p.dim { font-size: 13px; color: var(--dim); }
 .card:has(.face) { grid-template-columns: 96px 1fr; }
 .grand { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 4px 14px; font-size: 17px; }

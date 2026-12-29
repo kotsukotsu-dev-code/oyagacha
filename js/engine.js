@@ -88,12 +88,12 @@
   const look = () => ({ hair: int(4), tone: int(3), skin: int(3), glasses: chance(0.25) });
 
   // 年収ランクを先に抽選し、合計がその範囲に収まる職業の組み合わせを選ぶ
-  function drawJobs(form, range) {
+  function drawJobs(form, range, rare) {
     const jobsFor = (role) => (form.id === 'grand' ? D.grandJobs : D.parentJobs.filter((j) => !j.only || j.only === D.roles[role].sex));
     let best = null;
     for (let n = 0; n < 600; n++) {
       const list = form.roles.map((role) => {
-        const job = pickWeighted(jobsFor(role), (j) => j.w);
+        const job = rare ? byId(D.parentJobs, rare.people[role].job) : pickWeighted(jobsFor(role), (j) => j.w);
         return { job: job.id, man: Math.round((job.min + E.random() * (job.max - job.min)) / 10) * 10 };
       });
       const total = list.reduce((a, x) => a + x.man, 0);
@@ -105,15 +105,17 @@
   }
 
   E.drawParents = (s) => {
-    const form = pickWeighted(D.forms, (f) => f.p);
+    const rare = D.rares.find((x) => chance(x.p / 100)); // レアキャラの親
+    const form = rare ? byId(D.forms, rare.form) : pickWeighted(D.forms, (f) => f.p);
     const people = form.roles.map((role) => {
+      if (rare) return { role, rank: rare.people[role].rank, rare: rare.id, i: 0, look: Object.assign({}, rare.people[role].look) };
       const rank = rollRank();
       return { role, rank, i: int(D.roles[role].pool[rank].length), look: look() };
     });
     let income = { rank: 'D', man: null }; // 施設は固定
     if (form.id !== 'home') {
-      const range = byIdRank(rollRank());
-      const got = drawJobs(form, range);
+      const range = byIdRank(rare ? rare.income : rollRank());
+      const got = drawJobs(form, range, rare);
       got.list.forEach((x, k) => Object.assign(people[k], x));
       income = { rank: got.miss ? E.incomeRank(got.total) : range.rank, man: got.total };
     }
@@ -121,7 +123,7 @@
     people.forEach((p) => {
       const working = p.man > 0;
       const kind = p.job === 'house' ? 'house' : form.count === 1 && working ? 'single' : 'other';
-      if (chance(C.noble[kind] / 100)) Object.assign(p, { rank: 'SSR', noble: int(D.nobles[kind].length), nobleKind: kind, i: 0 });
+      if (!rare && chance(C.noble[kind] / 100)) Object.assign(p, { rank: 'SSR', noble: int(D.nobles[kind].length), nobleKind: kind, i: 0 });
       // レーダーチャート用。子育ては性格とつながり、社交性と健康は独立
       const v = rankOf(p.rank).val;
       const old = D.roles[p.role].old;
@@ -131,18 +133,18 @@
         health: Math.round((old ? 8 : 25) + E.random() * (old ? 60 : 73)),
       };
     });
-    const bondRank = rollRank();
+    const bondRank = rare ? rare.bond[0] : rollRank();
     s.parents = {
       form: form.id, people, income,
-      bond: { rank: bondRank, i: int(D.bonds[form.bond].pool[bondRank].length) },
-      pref: { i: int(D.prefs.length) },
+      bond: { rank: bondRank, i: rare ? rare.bond[1] : int(D.bonds[form.bond].pool[bondRank].length) },
+      pref: { i: rare ? D.prefs.findIndex((x) => x[0] === rare.pref) : int(D.prefs.length) },
     };
   };
   const byIdRank = (rank) => D.incomeRanks.find((x) => x.rank === rank);
   E.incomeRank = (man) => D.incomeRanks.find((x) => man >= x.min).rank;
 
   E.form = (s) => byId(D.forms, s.parents.form);
-  E.personality = (p) => (p.noble !== undefined ? { t: D.nobles[p.nobleKind][p.noble] } : D.roles[p.role].pool[p.rank][p.i]);
+  E.personality = (p) => (p.rare ? byId(D.rares, p.rare).people[p.role] : p.noble !== undefined ? { t: D.nobles[p.nobleKind][p.noble] } : D.roles[p.role].pool[p.rank][p.i]);
   E.personJob = (s, p) => (p.job ? byId(s.parents.form === 'grand' ? D.grandJobs : D.parentJobs, p.job) : null);
   E.bond = (s) => {
     const b = D.bonds[E.form(s).bond];
@@ -198,7 +200,8 @@
     if (rank === 'SR' && income < C.gate.sr && !q.noble(s)) return 'HR';
     return rank;
   };
-  E.verdict = (s, kind) => (kind === 'parents' && q.noble(s) ? C.verdicts.noble : C.verdicts[kind][E.partRank(s, kind)]);
+  E.rare = (s) => { const p = s.parents && s.parents.people.find((x) => x.rare); return p ? byId(D.rares, p.rare) : null; };
+  E.verdict = (s, kind) => (kind === 'parents' && E.rare(s) ? E.rare(s).verdict : kind === 'parents' && q.noble(s) ? C.verdicts.noble : C.verdicts[kind][E.partRank(s, kind)]);
   // 1人ぶんのレーダーチャートの値(0〜100)。施設の職員は、職業と年収を仮の値にする
   E.radar = (s, p) => {
     const job = E.personJob(s, p), v = (rank) => Math.round(rankOf(rank).val * 100);

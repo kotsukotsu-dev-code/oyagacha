@@ -161,6 +161,7 @@
     document.body.append(box);
     document.body.classList.add('locked');
 
+    let endAt = Infinity; // 最後のボタンを出した時刻
     let i = -1, t = 0, last = 0, scene = null, lines = [], beat = -1, nextOut = 0, over = false;
     const fit = () => { W = Math.ceil(root.innerWidth / 3); H = Math.ceil(root.innerHeight / 3); cv.width = W; cv.height = H; c = cv.getContext('2d'); };
     fit();
@@ -207,13 +208,14 @@
       lines.forEach((x) => {
         const n = t < x.l.at ? 0 : x.l.big ? x.l.t.length : Math.min(x.l.t.length, Math.floor((t - x.l.at) / TYPE) + 1);
         if (n === x.n) return;
-        if (n && x.n <= 0) {
+        const first = n && x.n <= 0;
+        x.n = n; // 音で失敗しても、同じ文字をくり返さないように、先に進めておく
+        if (first) {
           x.p.style.visibility = 'visible';
           for (let q = x.p.parentNode.previousSibling; q; q = q.previousSibling) q.classList.add('past');
           if (x.l.big) { x.p.classList.add('pop'); if (x.l.slam) A.slam(); else A.stamp(); }
           if (scene.src) src.classList.add('show');
         } else if (n && n % 2) A.type();
-        x.n = n;
         x.on.textContent = x.l.t.slice(0, n);
         x.off.textContent = x.l.t.slice(n);
       });
@@ -224,7 +226,7 @@
     function tap() {
       if (over) return;
       if (!shownAll()) { t = Math.max(...lines.map((x) => lineEnd(x.l, 1))); return; }
-      if (scene.end) return; // 最後だけは、ボタンを押してもらう
+      if (scene.end) { if (performance.now() - endAt > 700) finish(); return; } // 最後は、ボタンのほか、どこを押しても進める(ボタンが見えない画面でも止まらない)
       go();
     }
 
@@ -256,6 +258,7 @@
         b.type = 'button';
         b.onclick = (e) => { e.stopPropagation(); finish(); };
         words.querySelector('.op-page:not(.past)').append(b);
+        endAt = performance.now();
         hint.hidden = true;
         skip.hidden = true;
         b.focus({ preventScroll: true });

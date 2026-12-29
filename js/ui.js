@@ -179,7 +179,7 @@
       keep();
       return list.map((x, i) => i === s.ur ? 'UR' : E.partRank(Object.assign({}, s, { [kind]: x }), kind));
     } });
-    const go = (k) => { stop(); box.spin(k); };
+    const go = (k) => { stop(); box.spin(k); if (!WIDE.matches && root.innerHeight < 620) box.scrollIntoView({ block: 'center' }); }; // 低い画面では、機械が見える位置まで動かす
     const one = btn('1回 引く', () => go(1), n ? '' : 'primary'), ten = btn('10回 続けて引く', () => go(10), 'primary');
     const speed = btn('', () => { opts.fast = !opts.fast; Save.setOpt('fast', opts.fast); pull(kind); }, 'tiny');
     const stop = () => [one, ten, speed, app.querySelector('.quit')].forEach((b) => { b.disabled = true; });
